@@ -23,7 +23,7 @@
 
 ### 2. Запуск основного плейбука
 При запуске использовался флаг `--ask-vault-pass`:
-```bash
+
 ansible-playbook -i inventory.ini playbook.yml --ask-vault-pass
 Ansible выполнил установку Nginx, сгенерировал HTML-страницу из шаблона Jinja2 (с подстановкой секрета из Vault) и проигнорировал заведомо ложную ошибку (/bin/false), благодаря директиве ignore_errors: true. В конце сработал handler для перезапуска Nginx.
 Результат выполнения: ok=7 changed=3 failed=0 ignored=1.
