@@ -26,6 +26,8 @@
 ```yaml
 secret_password: "1234"
 ```
+<img width="850" height="222" alt="image" src="https://github.com/user-attachments/assets/8c238f69-2ef9-49e8-8211-e11ea04461f4" />
+
 
 ### 2. Запуск плейбука
 
