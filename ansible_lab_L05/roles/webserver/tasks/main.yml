@@ -1,0 +1,26 @@
+---
+- name: Install nginx
+  ansible.builtin.package:
+    name: nginx
+    state: present
+
+- name: Deploy index.html from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: '0644'
+  notify: restart nginx
+
+- name: Ensure nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Debug secret (lab demo)
+  ansible.builtin.debug:
+    msg: "Secret password is: {{ secret_password }}"
+
+- name: Run command that fails but is ignored
+  ansible.builtin.command: /bin/false
+  ignore_errors: true

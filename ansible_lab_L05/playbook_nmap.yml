@@ -1,0 +1,37 @@
+---
+- name: Nmap scan from targets file
+  hosts: scanners
+  become: true
+  gather_facts: false
+
+  vars:
+    nmap_output_dir: "/tmp/nmap_results"
+
+  tasks:
+    - name: Install nmap
+      ansible.builtin.package:
+        name: nmap
+        state: present
+
+    - name: Create output directory
+      ansible.builtin.file:
+        path: "{{ nmap_output_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy targets file
+      ansible.builtin.copy:
+        src: targets.txt
+        dest: /tmp/targets.txt
+        mode: '0644'
+
+    - name: Run nmap scan on TCP port 80
+      ansible.builtin.command:
+        cmd: >
+          nmap -p 80 -oN {{ nmap_output_dir }}/scan_all.txt -iL /tmp/targets.txt
+      register: nmap_result
+      changed_when: false
+
+    - name: Show nmap output
+      ansible.builtin.debug:
+        var: nmap_result.stdout_lines
