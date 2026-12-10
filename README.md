@@ -1,10 +1,4 @@
-Вот готовый файл **`README.md`**, где шаги расписаны строго с 1 по 6, как в методичке, с правильным оформлением Markdown (заголовки, списки, блоки кода). 
 
-Просто скопируй текст ниже и вставь его в файл `README.md` в корне твоего проекта.
-
-***
-
-```markdown
 # Лабораторная работа L05: Ansible - Advanced
 
 ## Цель работы
@@ -42,6 +36,8 @@ ansible-playbook -i inventory.ini playbook.yml --ask-vault-pass
 ```
 
 Ansible выполнил установку пакетов, вывел отладочную информацию (включая пароль), сгенерировал HTML-страницу из шаблона Jinja2 и проигнорировал заведомо ложную ошибку (`/bin/false`).
+<img width="974" height="424" alt="image" src="https://github.com/user-attachments/assets/e32d8523-d599-455a-9a54-c55cf5b7902b" />
+
 
 *Результат выполнения:* `PLAY RECAP` показал `ok=7 changed=3 failed=0 ignored=1`.
 
@@ -50,14 +46,19 @@ Ansible выполнил установку пакетов, вывел отла�
 ```bash
 ansible scanners -i inventory_nmap.ini -m ping
 ```
+<img width="969" height="121" alt="image" src="https://github.com/user-attachments/assets/b13464b6-7894-4862-ac23-dd088acd3733" />
 
 ### 4. Сканирование по файлу
+
+
 
 ```bash
 ansible-playbook -i inventory_nmap.ini playbook_nmap.yml -K
 ```
 
 Ansible устанавливает Nmap на управляемом хосте, копирует файл с целями (`targets.txt`) и запускает проверку TCP-порта 80. Результаты сохраняются с помощью `register` и выводятся с помощью `debug`. В ходе сканирования был обнаружен открытый порт `80/tcp open http` (работающий Nginx).
+<img width="974" height="317" alt="image" src="https://github.com/user-attachments/assets/11350287-96b6-4974-8e33-84d0588e45c6" />
+
 
 *Результат выполнения:* `PLAY RECAP` показал `ok=5 changed=0 failed=0`.
 
@@ -68,6 +69,9 @@ ansible-playbook -i inventory_nmap.ini playbook_nmap_loop.yml -K
 ```
 
 Список целей считывается с помощью `lookup('file', 'targets.txt').splitlines()`. Сканирование выполняется отдельно для каждой цели посредством `loop`.
+<img width="974" height="213" alt="image" src="https://github.com/user-attachments/assets/dd5c30eb-102f-450b-9e9f-35399be9181a" />
+
+
 
 *Результат выполнения:* `PLAY RECAP` показал `ok=4 changed=0 failed=0`.
 
@@ -75,8 +79,8 @@ ansible-playbook -i inventory_nmap.ini playbook_nmap_loop.yml -K
 
 Веб-сервер отдает страницу, в которую подставлены переменные (имя хоста и секретный пароль).
 
-<!-- ВСТАВЬ СЮДА СВОЙ СКРИНШОТ БРАУЗЕРА -->
-![Результат работы шаблона](ссылка_на_картинку.png)
+<img width="490" height="139" alt="image" src="https://github.com/user-attachments/assets/47763f55-bceb-4eee-b39e-8614d3be0b4d" />
+
 
 ---
 ## Вывод
@@ -84,12 +88,3 @@ ansible-playbook -i inventory_nmap.ini playbook_nmap_loop.yml -K
 В ходе лабораторной работы были успешно освоены продвинутые функции Ansible: работа с Vault, шаблонизация Jinja2, обработка ошибок. Также был автоматизирован процесс сетевого сканирования с помощью Nmap (как с использованием файла-списка, так и с применением циклов `loop`).
 ```
 
-***
-
-### Что сделать в конце:
-1. Сохрани этот текст в файле `README.md` на GitHub.
-2. Найди строчку `![Результат работы шаблона](ссылка_на_картинку.png)`.
-3. Зайди в режим редактирования (карандаш), удали эту строчку, поставь курсор в это место и перетащи туда свой скриншот браузера (где `Server: localhost` и `Secret: 1234`). GitHub сам подставит картинку.
-4. Нажми **Commit changes**. 
-
-Всё готово, можно отправлять ссылку на репозиторий преподавателю!
